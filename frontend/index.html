@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A production-ready Spotify Clone - Stream your favorite music"
+    />
+    <meta name="theme-color" content="#001d3d" />
+    
+    <!-- Preconnect to external domains for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <title>Spotify Clone</title>
+
+    <!-- Prevent FOUC (Flash of Unstyled Content) -->
+    <script>
+      // Prevent layout shift while CSS loads
+      document.documentElement.style.opacity = '0';
+    </script>
+  </head>
+
+  <body>
+    <!-- Root element where React app mounts -->
+    <div id="root"></div>
+
+    <!-- Import React app -->
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Reveal content after React mounts -->
+    <script>
+      document.documentElement.style.opacity = '1';
+      document.documentElement.style.transition = 'opacity 0.2s ease-in-out';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,315 @@
+/**
+ * Global CSS
+ * 
+ * Purpose: Global styles applied to entire application
+ * 
+ * Contains:
+ * 1. Tailwind CSS directives
+ * 2. CSS variables for theming (blue theme)
+ * 3. Global utility classes
+ * 4. Custom animations
+ */
+
+@import 'tailwindcss';
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   CSS VARIABLES - Blue Theme
+   ============================================ */
+:root {
+  /* Primary Colors - Blue Theme */
+  --color-primary: #0369a1; /* Sky Blue */
+  --color-primary-light: #0ea5e9; /* Light Sky Blue */
+  --color-primary-dark: #0c4a6e; /* Dark Sky Blue */
+
+  /* Secondary Colors */
+  --color-secondary: #1e3a8a; /* Deep Blue */
+  --color-secondary-light: #3b82f6; /* Medium Blue */
+
+  /* Background Colors */
+  --color-bg-primary: #001d3d; /* Very Dark Blue (almost black) */
+  --color-bg-secondary: #003366; /* Dark Blue */
+  --color-bg-tertiary: #004080; /* Medium-Dark Blue */
+
+  /* Text Colors */
+  --color-text-primary: #ffffff; /* White */
+  --color-text-secondary: #d1d5db; /* Light Gray */
+  --color-text-tertiary: #9ca3af; /* Medium Gray */
+
+  /* Accent Colors */
+  --color-accent: #06b6d4; /* Cyan */
+  --color-success: #10b981; /* Green */
+  --color-error: #ef4444; /* Red */
+  --color-warning: #f59e0b; /* Amber */
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 2.5rem;
+
+  /* Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+
+/* Remove default focus outline and add custom */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #0369a1 #001d3d;
+}
+
+/* Chrome, Safari, Edge */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+}
+
+/* ============================================
+   CUSTOM ANIMATIONS
+   ============================================ */
+
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromTop {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Pulse animation for loading states */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Animations */
+.animate-slide-in-left {
+  animation: slideInFromLeft 0.3s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInFromRight 0.3s ease-out;
+}
+
+.animate-slide-in-top {
+  animation: slideInFromTop 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* Flexbox utilities */
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.flex-between {
+  @apply flex items-center justify-between;
+}
+
+.flex-col-center {
+  @apply flex flex-col items-center justify-center;
+}
+
+/* Text utilities */
+.truncate-2 {
+  @apply line-clamp-2;
+}
+
+.truncate-3 {
+  @apply line-clamp-3;
+}
+
+/* Gradients */
+.gradient-primary {
+  @apply bg-gradient-to-b from-blue-400 to-blue-600;
+}
+
+.gradient-dark {
+  @apply bg-gradient-to-b from-blue-900 to-blue-950;
+}
+
+/* Hover effects */
+.hover-lift {
+  @apply transition-transform duration-200 hover:scale-105;
+}
+
+.hover-glow {
+  @apply transition-all duration-200 hover:shadow-lg hover:shadow-blue-400/50;
+}
+
+/* ============================================
+   RESPONSIVE UTILITIES
+   ============================================ */
+
+/* Hide scrollbar but keep scroll functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   TRANSITIONS
+   ============================================ */
+
+.transition-all-fast {
+  @apply transition-all duration-150;
+}
+
+.transition-all-normal {
+  @apply transition-all duration-300;
+}
+
+.transition-all-slow {
+  @apply transition-all duration-500;
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+/* Visible focus indicator for keyboard navigation */
+.focus-ring {
+  @apply focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-blue-950;
+}
+
+/* Skip to main content link for screen readers */
+.sr-only {
+  @apply absolute w-1 h-1 p-0 -m-1 overflow-hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================
+   DARK MODE (Already applied globally)
+   ============================================ */
+body {
+  color-scheme: dark;
+}
